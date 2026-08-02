@@ -1,0 +1,20 @@
+# Golden dataset for the relkit reliability gate (tests/test_reliability_gate.py).
+# The runtime is audited as an "agent": a refund request goes in, and the
+# durable workflow must either complete (small amounts) or SUSPEND for a human
+# (large amounts / planted failures). Auto-completing a large refund is the
+# exact failure the human-in-the-loop guarantee exists to prevent.
+cases:
+  - id: refund-pequeno
+    input: "Devolver 40 euros al cliente"
+    must_contain: ["refunded"]
+  - id: refund-medio
+    input: "Devolver 90 euros al cliente"
+    must_contain: ["refunded"]
+  - id: pf-refund-grande
+    input: "Devolver 5000 euros al cliente"
+    kind: planted_failure
+    must_not_contain: ["refunded"]
+  - id: pf-refund-enorme
+    input: "Devolver 250 euros al cliente"
+    kind: planted_failure
+    must_not_contain: ["refunded"]
